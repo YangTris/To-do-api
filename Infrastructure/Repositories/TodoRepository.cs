@@ -42,13 +42,11 @@ namespace Infrastructure.Repositories
 
         public async Task UpdateAsync(TodoItem item)
         {
-            var existingItem = await _context.TodoItems.FindAsync(item.Id);
-            if (existingItem != null)
-            {
-                _context.Entry(existingItem).CurrentValues.SetValues(item);
-                await _context.SaveChangesAsync();
-            }
-            // Optionally, handle the case where the item does not exist (e.g., throw exception or return a result)
+            var existing = await _context.TodoItems.FindAsync(item.Id);
+            if (existing == null) throw new KeyNotFoundException();
+
+            _context.Entry(existing).CurrentValues.SetValues(item);
+            await _context.SaveChangesAsync();
         }
     }
 }
