@@ -8,6 +8,6 @@ namespace Core.IRepositories
         Task<TodoItem?> FindByIdAsync(int id);
         Task<TodoItem> CreateAsync(TodoItem item);
         Task UpdateAsync(TodoItem item);
-        Task DeleteAsync(int id);
+        Task DeleteAsync(TodoItem item);
     }
 }

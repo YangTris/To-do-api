@@ -1,5 +1,4 @@
 ﻿using Core.Entities;
-using Core.Exceptions;
 using Core.IRepositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -21,14 +20,10 @@ namespace Infrastructure.Repositories
             return item;
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteAsync(TodoItem item)
         {
-            var item = await _context.TodoItems.FindAsync(id);
-            if (item != null)
-            {
-                _context.TodoItems.Remove(item);
-                await _context.SaveChangesAsync();
-            }
+            _context.TodoItems.Remove(item);
+            await _context.SaveChangesAsync();
         }
 
         public async Task<IEnumerable<TodoItem>> GetAllAsync()
@@ -43,10 +38,7 @@ namespace Infrastructure.Repositories
 
         public async Task UpdateAsync(TodoItem item)
         {
-            var existing = await _context.TodoItems.FindAsync(item.Id);
-            if (existing == null) throw new NotFoundException($"Update repository Id {item.Id} does not exist.");
-
-            _context.Entry(existing).CurrentValues.SetValues(item);
+            _context.TodoItems.Update(item);
             await _context.SaveChangesAsync();
         }
     }

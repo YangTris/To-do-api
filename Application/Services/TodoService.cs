@@ -45,10 +45,11 @@ namespace Application.Services
 
         public async Task DeleteTodoAsync(int id)
         {
-            var item = await _todoRepository.FindByIdAsync(id);
-            if (item == null)
+            var existingItem = await _todoRepository.FindByIdAsync(id);
+            if (existingItem == null)
                 throw new NotFoundException($"Todo item with Id {id} does not exist.");
-            await _todoRepository.DeleteAsync(id);
+
+            await _todoRepository.DeleteAsync(existingItem);
         }
 
         public async Task<IEnumerable<TodoItemDTO>> GetAllTodoAsync()
@@ -72,6 +73,7 @@ namespace Application.Services
             existingItem.Title = item.Title;
             existingItem.IsCompleted = item.IsCompleted;
             existingItem.UpdatedAt = DateTime.UtcNow;
+
             await _todoRepository.UpdateAsync(existingItem);
         }
     }

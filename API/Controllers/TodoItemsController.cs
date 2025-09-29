@@ -17,14 +17,14 @@ namespace API.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<TodoItemDTO>>> GetAll()
         {
-            var items = await _todoService.GetAllAsync();
+            var items = await _todoService.GetAllTodoAsync();
             return Ok(items);
         }
 
         [HttpGet("{id}")]
         public async Task<ActionResult<TodoItemDTO>> GetById(int id)
         {
-            var item = await _todoService.GetByIdAsync(id);
+            var item = await _todoService.GetTodoByIdAsync(id);
             if (item == null)
                 return NotFound();
             return Ok(item);
@@ -33,7 +33,7 @@ namespace API.Controllers
         [HttpPost]
         public async Task<ActionResult<TodoItemDTO>> Create(TodoItemDTO item)
         {
-            var createdItem = await _todoService.AddAsync(item);
+            var createdItem = await _todoService.CreateTodoAsync(item);
             return CreatedAtAction(nameof(GetById), new { id = createdItem.Id }, createdItem);
         }
 
@@ -42,7 +42,7 @@ namespace API.Controllers
         {
             if (!ModelState.IsValid)
                 return BadRequest();
-            await _todoService.UpdateAsync(id, item);
+            await _todoService.UpdateTodoAsync(id, item);
             return NoContent();
         }
 
@@ -51,7 +51,7 @@ namespace API.Controllers
         {
             if (!ModelState.IsValid)
                 return BadRequest();
-            await _todoService.DeleteAsync(id);
+            await _todoService.DeleteTodoAsync(id);
             return NoContent();
         }
     }
