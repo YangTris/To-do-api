@@ -1,4 +1,5 @@
 ﻿using Core.Entities;
+using Core.Exceptions;
 using Core.IRepositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,7 +14,7 @@ namespace Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<TodoItem> AddAsync(TodoItem item)
+        public async Task<TodoItem> CreateAsync(TodoItem item)
         {
             _context.TodoItems.Add(item);
             await _context.SaveChangesAsync();
@@ -35,7 +36,7 @@ namespace Infrastructure.Repositories
             return await _context.TodoItems.ToListAsync();
         }
 
-        public Task<TodoItem?> GetByIdAsync(int id)
+        public Task<TodoItem?> FindByIdAsync(int id)
         {
             return _context.TodoItems.FirstOrDefaultAsync(t => t.Id == id);
         }
@@ -43,7 +44,7 @@ namespace Infrastructure.Repositories
         public async Task UpdateAsync(TodoItem item)
         {
             var existing = await _context.TodoItems.FindAsync(item.Id);
-            if (existing == null) throw new KeyNotFoundException();
+            if (existing == null) throw new NotFoundException($"Update repository Id {item.Id} does not exist.");
 
             _context.Entry(existing).CurrentValues.SetValues(item);
             await _context.SaveChangesAsync();

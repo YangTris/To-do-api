@@ -27,7 +27,7 @@ namespace Application.Services
             };
         }
 
-        public async Task<TodoItemDTO> AddAsync(TodoItemDTO item)
+        public async Task<TodoItemDTO> CreateTodoAsync(TodoItemDTO item)
         {
             if (string.IsNullOrEmpty(item.Title))
                 throw new BadRequestException("Title cannot be empty.");
@@ -39,33 +39,33 @@ namespace Application.Services
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
-            var addedItem = await _todoRepository.AddAsync(todoItem);
+            var addedItem = await _todoRepository.CreateAsync(todoItem);
             return MapToDTO(addedItem);
         }
 
-        public async Task DeleteAsync(int id)
+        public async Task DeleteTodoAsync(int id)
         {
-            var item = await _todoRepository.GetByIdAsync(id);
+            var item = await _todoRepository.FindByIdAsync(id);
             if (item == null)
                 throw new NotFoundException($"Todo item with Id {id} does not exist.");
             await _todoRepository.DeleteAsync(id);
         }
 
-        public async Task<IEnumerable<TodoItemDTO>> GetAllAsync()
+        public async Task<IEnumerable<TodoItemDTO>> GetAllTodoAsync()
         {
             var items = await _todoRepository.GetAllAsync();
             return items.Select(x => MapToDTO(x));
         }
 
-        public async Task<TodoItemDTO?> GetByIdAsync(int id)
+        public async Task<TodoItemDTO?> GetTodoByIdAsync(int id)
         {
-            var item = await _todoRepository.GetByIdAsync(id);
+            var item = await _todoRepository.FindByIdAsync(id);
             return MapToDTO(item);
         }
 
-        public async Task UpdateAsync(int id, TodoItemDTO item)
+        public async Task UpdateTodoAsync(int id, TodoItemDTO item)
         {
-            var existingItem = await _todoRepository.GetByIdAsync(id);
+            var existingItem = await _todoRepository.FindByIdAsync(id);
             if (existingItem == null)
                 throw new NotFoundException($"Todo item with Id {id} does not exist.");
 
